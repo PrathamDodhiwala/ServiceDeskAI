@@ -1,0 +1,24 @@
+.env
+.venv/
+__pycache__/
+.chroma/
+.pytest_cache/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+.venv/
+.venv-clean/
+venv/
+
+# Generated files
+.chroma/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+requirements-current.txt
+requirements-original.txt

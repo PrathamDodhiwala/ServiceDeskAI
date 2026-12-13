@@ -1,0 +1,8 @@
+test_extra_attack (test_guards.Tests.test_extra_attack) ... ok
+test_redaction (test_guards.Tests.test_redaction) ... ok
+test_routes (test_guards.Tests.test_routes) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK

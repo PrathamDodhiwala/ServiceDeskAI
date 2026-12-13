@@ -1,0 +1,15 @@
+import os,re,psycopg
+from dotenv import load_dotenv
+from mcp.server.fastmcp import FastMCP
+load_dotenv()
+mcp=FastMCP('Employee records')
+@mcp.tool()
+def leave_balance(employee_id: str) -> dict:
+    """Retrieve remaining leave days for a synthetic employee."""
+    if not re.fullmatch(r'E\d{3}',employee_id): return {'error':'Invalid ID'}
+    with psycopg.connect(os.environ['DATABASE_URL']) as conn:
+        with conn.cursor() as cur:
+            cur.execute('SELECT leave_days FROM employees WHERE id = %s',(employee_id,))
+            row=cur.fetchone()
+    return {'leave_days':row[0]} if row else {'error':'Not found'}
+if __name__=='__main__': mcp.run(transport='stdio')
